@@ -5,7 +5,7 @@ summary:
 
 ### What M/D-SHARPP stands for
 
-Eight factors, each scored 1–5 from the attacker's point of view. “M/D” means Mission and Demography are a pair: HLS-CAM added Demography to the military's seven-factor MSHARPP.
+Eight factors, each scored 1–5 from the attacker's point of view. “M/D” means Mission and Demography are a pair: Demography is added to the military's seven-factor MSHARPP.
 
 | Letter | Factor | Question |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Eight factors, each scored 1–5 from the attacker's point of view. “M/D” me
 
 ### Where it fits
 
-HLS-CAM (Homeland Security Comprehensive Assessment Model, from the National Domestic Preparedness Coalition) has five steps: 1 Threat (who could attack), 2 Criticality (the impact if they did), 3 M/D-SHARPP (how they'd most likely do it), 4 Priority plan (which sites first), 5 Vulnerability (the on-site survey). In this app, M/D-SHARPP picks the most likely attack methods for one facility; the top two become TCOA #1 and #2.
+In this app, M/D-SHARPP picks the most likely attack methods for one facility; the top two become TCOA #1 and #2.
 
 It is built on the Defense Department's MSHARPP targeting tool, which scores each asset 1 to 5 on each factor, where 5 means the greatest likelihood of attack. Its defining idea is perspective: it judges a target from the inside out, the way the attacker would see it.
 
@@ -50,7 +50,7 @@ Threat groups with scores (Step 1), the attack methods to consider (Step 2), and
 | Population | How many people would this method harm or affect? | Few or none present | Normal daytime staff | Crowds, 24-hour occupancy or public spaces |
 | Proximity | Does what's nearby make this a better target or raise the damage? | Isolated | Busy roads, other businesses | Next to a high-value target or hazard (munitions depot, fuel farm, embassy) |
 
-Score per method: the same site can be a 5 on Population for a vehicle bomb and a 1 for after-hours burglary. These anchors are a starting point; replace them with your HLS-CAM course materials where they differ.
+Score per method: the same site can be a 5 on Population for a vehicle bomb and a 1 for after-hours burglary. These anchors are a starting point; replace them with your own course materials where they differ.
 
 ### Reading the results
 
@@ -92,9 +92,7 @@ Name the group, the method, the likely approach and the timing, and say which fa
 
 ### Sources
 
-- [NDPCI — HLS-CAM](http://www.ndpci.us/hls_cam/)
 - [BJA — Assessing and Managing the Terrorism Threat, Appendix II](https://ncirc.bja.ojp.gov/sites/g/files/xyckuh326/files/media/document/210680.pdf)
-- [FHWA — iFlorida evaluation, bridge security (HLS-CAM applied)](https://ops.fhwa.dot.gov/publications/fhwahop08050/chap_12.htm)
 - [RAND — Vulnerability Assessment Method Pocket Guide (MSHARPP)](https://www.rand.org/content/dam/rand/pubs/tools/TL100/TL129/RAND_TL129.pdf)
 - [U.S. Army ADP 3-37 Protection (MSHARPP)](https://home.army.mil/wood/application/files/9615/5751/8347/ADP_3-37_Protection_2018.pdf)
 - [MI5 — UK threat levels (five-level likelihood scale)](https://www.mi5.gov.uk/threat-levels)

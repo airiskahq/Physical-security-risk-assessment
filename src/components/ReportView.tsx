@@ -91,7 +91,7 @@ export function ReportView({ a, photos, style, back, logo }: { a: Assessment; ph
           {logo ? <img src={logo} alt="Client logo" /> : "[CLIENT LOGO]"}
         </div>
         <div style={{ flex: 1, minHeight: "2.4in" }} />
-        <div className="r-eyebrow">Assessment report · HLS-CAM method</div>
+        <div className="r-eyebrow">Assessment report</div>
         <div className="r-h1" style={{ fontSize: 42, marginTop: 10 }}>Physical Security Risk Assessment</div>
         <div style={{ fontFamily: "var(--headfont)", fontSize: 22, marginTop: 14 }}>{m.company}</div>
         <div style={{ color: "var(--meta)", marginTop: 4 }}>{m.facility} · {m.address}</div>

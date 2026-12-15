@@ -1,6 +1,6 @@
 ---
 title: Threat Course of Action
-summary: The TCOA is the threat's most likely way of attacking this facility (HLS-CAM).
+summary: The TCOA is the threat's most likely way of attacking this facility.
 ---
 
 1. List threat groups relevant to the area and score each 1–5 (Negligible to Critical).

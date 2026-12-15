@@ -165,7 +165,7 @@ export async function exportWord(a: Assessment, photos: Photo[], style: ReportSt
   const none = { style: BorderStyle.NONE, size: 0, color: "FFFFFF" };
   const cover = [
     logoPara(a, t, border),
-    eyebrow("Assessment report · HLS-CAM method"),
+    eyebrow("Assessment report"),
     new Paragraph({ spacing: { after: 240 }, children: [new TextRun({ text: "Physical Security Risk Assessment", font: t.head, size: 72, bold: t.headBold, color: t.ink })] }),
     new Paragraph({ children: [new TextRun({ text: m.company, font: t.head, size: 40, color: t.ink, bold: t.headBold })] }),
     new Paragraph({ spacing: { after: 480 }, children: [run(`${m.facility} · ${m.address}`, { color: t.meta, size: 22 })] }),
