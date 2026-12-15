@@ -1,6 +1,6 @@
 # Physical Security Risk Assessment
 
-A field app for physical security assessors: walk a site on an iPad, answer the assessment section by section, take photos, and produce a client-ready report in Word or PDF. Built around the HLS-CAM vulnerability assessment.
+A field app for physical security assessors: walk a site on an iPad, answer the assessment section by section, take photos, and produce a client-ready report in Word or PDF.
 
 ![The questions screen](docs/images/questions.png)
 
