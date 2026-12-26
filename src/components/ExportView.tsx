@@ -38,7 +38,7 @@ export function ExportView({ a, photos, update, go, notify }: {
   };
   const backup = async () => {
     setBusy("backup");
-    try { download(await exportBackup(a), `${name}-assessment-backup-${date}.psra.json`); notify("Backup file saved. Keep it somewhere safe or import it on another device."); }
+    try { download(await exportBackup(a), `${name}-assessment-backup-${date}.psra.json`); notify("Backup file saved. It holds private interview notes and photos: keep it somewhere safe."); }
     finally { setBusy(""); }
   };
 
@@ -111,6 +111,7 @@ export function ExportView({ a, photos, update, go, notify }: {
         <div className="q">
           <div className="label">Backup and move</div>
           <p style={{ marginTop: 8 }}>Answers and photos are saved on this device as you go. Save a backup file to keep a copy or to continue on another device (import it from the Assessments page).</p>
+          <p className="hint" style={{ marginTop: 6 }}>The backup file is not encrypted and includes private interview notes and every photo. Store and share it the way you would the client&rsquo;s confidential documents.</p>
           <button type="button" className="btn btn-secondary" onClick={backup} disabled={!!busy}>{busy === "backup" ? "Preparing…" : "Save backup file"}</button>
         </div>
       </div>

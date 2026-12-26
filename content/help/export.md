@@ -26,3 +26,5 @@ The report includes a cover, contents, every answered section with photos, findi
 ### Backup file
 
 **Save backup file** downloads one file with the answers and photos. Keep it after every assessment, and use **Import backup file** on the Assessments page to open it on another device.
+
+The backup file isn't encrypted. It includes private interview notes, which never print in the report, and every photo. Store and share it the way you would the client's confidential documents.

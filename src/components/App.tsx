@@ -36,7 +36,13 @@ export default function App() {
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pending = useRef<Assessment | null>(null);
 
-  const notify = useCallback((m: string) => { setToast(m); setTimeout(() => setToast(""), 3500); }, []);
+  const toastTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const notify = useCallback((m: string) => {
+    setToast(m);
+    // A new message restarts the clock, so it isn't cleared early by the previous message's timer.
+    if (toastTimer.current) clearTimeout(toastTimer.current);
+    toastTimer.current = setTimeout(() => setToast(""), 3500);
+  }, []);
 
   useEffect(() => {
     const on = () => { setRoute(parse(window.location.hash)); window.scrollTo(0, 0); };
