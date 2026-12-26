@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SECTIONS, labelFor, questionVisible, sectionNA, sectionVisible, type Question, type Section } from "@/lib/schema";
 import type { Assessment, Contact, Finding, Participant, Photo } from "@/lib/types";
 import { classify, facilityName, unitsOf, uid } from "@/lib/types";
-import { helpCard, helpPage } from "@/lib/helpContent";
+import { helpCard, helpPage, helpPageHtml } from "@/lib/helpContent";
 import { unitLabel } from "@/lib/units";
 import { ColumnFields, FixedRowsField, PhotosField, RowsField, SidesField, SimpleInput } from "./Fields";
 import { AddressSearch, ContactsField, MapLinks, NearestServices, CountryField, HoursField, LogoField, ParticipantsField, TierField, UnitsField } from "./SpecialFields";
@@ -244,7 +244,7 @@ export function Workspace({ a, photos, sectionId, go, update, photoOps, notify }
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => setHelp(false)}>Close</button>
             </div>
             <h2 style={{ marginTop: 4, marginBottom: 12 }}>{section.title}</h2>
-            <HelpHtml html={(helpPage(section.id)?.summary ? `<p>${helpPage(section.id)!.summary}</p>` : "") + (helpPage(section.id)?.html ?? "")} units={units} />
+            <HelpHtml html={helpPageHtml(section.id)} units={units} />
             <div className="callout" style={{ marginTop: 20 }}>
               Flag any answer as a finding; rate it later under Findings. Photos need a caption: what, where, and why it matters.
             </div>

@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useState, type ReactNode } from "react";
 import type { HelpBlock } from "@/lib/help";
-import { helpPage, USER_GUIDE_URL } from "@/lib/helpContent";
+import { helpPage, helpPageHtml, USER_GUIDE_URL } from "@/lib/helpContent";
 import { helpLen, type UnitSystem } from "@/lib/units";
 
 /** Replaces {ft:14} in help and labels with the measurement in the assessment's units. */
@@ -145,7 +145,7 @@ export function PageHelpButton({ pageId, units }: { pageId: string; units?: Unit
     <>
       <button type="button" className="iconbtn" aria-label="Help for this page" title="Help" onClick={() => setOpen(true)}>?</button>
       {open && (
-        <HelpDrawer units={units} onClose={() => setOpen(false)} help={{ title: page?.title ?? "Help", html: page ? `${page.summary ? `<p>${page.summary}</p>` : ""}${page.html}` : "" }}>
+        <HelpDrawer units={units} onClose={() => setOpen(false)} help={{ title: page?.title ?? "Help", html: helpPageHtml(pageId) }}>
           <div className="callout" style={{ marginTop: 20 }}>
             Need more? <a href={USER_GUIDE_URL} target="_blank" rel="noreferrer">Open the full user guide (PDF) ↗</a>
           </div>
