@@ -325,7 +325,7 @@ export function AddressSearch({ update }: { update: Update }) {
   async function choose(s: Suggestion) {
     setList([]); setQ("");
     try {
-      const r = await fetch(`https://places.googleapis.com/v1/places/${s.id}?sessionToken=${token.current}`, {
+      const r = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(s.id)}?sessionToken=${encodeURIComponent(token.current)}`, {
         headers: { "X-Goog-Api-Key": KEY!, "X-Goog-FieldMask": "addressComponents,location,formattedAddress" },
       });
       token.current = "";
@@ -430,7 +430,7 @@ async function locate(answers: Record<string, unknown>): Promise<LatLng | null> 
   }).then((r) => r.json());
   const id = ac.suggestions?.find((x: { placePrediction?: { placeId: string } }) => x.placePrediction)?.placePrediction.placeId;
   if (!id) return null;
-  const d = await fetch(`https://places.googleapis.com/v1/places/${id}?sessionToken=${token}`, {
+  const d = await fetch(`https://places.googleapis.com/v1/places/${encodeURIComponent(id)}?sessionToken=${encodeURIComponent(token)}`, {
     headers: { "X-Goog-Api-Key": KEY!, "X-Goog-FieldMask": "location" },
   }).then((r) => r.json());
   return d.location ? { lat: d.location.latitude, lng: d.location.longitude } : null;
