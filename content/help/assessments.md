@@ -22,6 +22,8 @@ New assessments use the units and tier framework set under **Settings**. You can
 1. Open the assessment, go to **Export** and tap **Save backup file**. The file holds the answers and the photos.
 2. On the other device, tap **Import backup file** on this page and pick the file.
 
+If the device already has this assessment, the backup replaces it only when the backup is newer. If an import fails, nothing on the device changes and a message says why. A backup file can be up to 400 MB with up to 500 photos. Photos are saved again as JPEG during import, and a client logo is kept only if it was uploaded in the app. Import only backup files that you or your team saved.
+
 ### Work on paper
 
 Tap **Blank field worksheet** to print empty question sheets. Fill them in by hand on site and type them in later.

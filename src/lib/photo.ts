@@ -2,7 +2,7 @@
 
 // Resize to 1600 px on the long edge, JPEG quality 0.8 (about 300–500 KB).
 // Drawing to a canvas also drops EXIF data, including GPS.
-export async function resizeImage(file: File): Promise<{ blob: Blob; width: number; height: number }> {
+export async function resizeImage(file: Blob): Promise<{ blob: Blob; width: number; height: number }> {
   const bmp = await createImageBitmap(file);
   const scale = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
   const w = Math.round(bmp.width * scale);
@@ -22,6 +22,7 @@ export const MAX_UPLOAD_BYTES = 20 * 1024 * 1024;
 
 // Client logo: PNG, 600 px on the long edge, kept as a data URL with the assessment.
 export async function logoDataUrl(file: File): Promise<string> {
+  if (file.size > MAX_UPLOAD_BYTES) throw new Error("That logo is over 20 MB.");
   const bmp = await createImageBitmap(file);
   const scale = Math.min(1, 600 / Math.max(bmp.width, bmp.height));
   const c = document.createElement("canvas");

@@ -13,6 +13,7 @@ import { BrandMark } from "./Brand";
 import { GuidePage, PageHelpButton } from "./Help";
 import { SettingsView } from "./Settings";
 import { BUILT_IN_FRAMEWORKS } from "@/lib/frameworks";
+import { logoOf } from "@/lib/backupCheck";
 
 // Hash routes: #/  ·  #/worksheet  ·  #/settings  ·  #/help/<guide>  ·  #/a/<id>/s/<section>  ·  #/a/<id>/findings[#id]  ·  #/a/<id>/export|report|worksheet
 function parse(hash: string): { id?: string; view: string; arg?: string } {
@@ -98,7 +99,7 @@ export default function App() {
   if (!ready) return null;
 
   // Printable documents get their own full-screen view.
-  if (route.view === "report" && a) return <ReportView a={a} photos={photos} style={a.reportStyle} back={() => go("export")} logo={a.answers["report.logo"] as string | undefined} />;
+  if (route.view === "report" && a) return <ReportView a={a} photos={photos} style={a.reportStyle} back={() => go("export")} logo={logoOf(a)} />;
   if (route.view === "worksheet" && a) return <Worksheet a={a} back={() => go("export")} />;
   if (route.view === "blank-worksheet") return <Worksheet back={() => { window.location.hash = "#/"; }} />;
   if (route.view === "help" && route.arg) return <GuidePage id={route.arg} />;
@@ -127,7 +128,7 @@ export default function App() {
         <div className="topbar-right">
           <PageHelpButton key={route.view} pageId={a ? (tab === "s" ? "questions" : tab) : route.view === "settings" ? "settings" : "assessments"} units={a?.units} />
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          {a && typeof a.answers["report.logo"] === "string" && <img className="topbar-logo" src={a.answers["report.logo"] as string} alt="" />}
+          {a && logoOf(a) && <img className="topbar-logo" src={logoOf(a)} alt="" />}
           {a && <span className="small muted" style={{ maxWidth: 220, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{companyName(a)}</span>}
           <span className="avatar" title="Airiska"><BrandMark size={22} /></span>
         </div>

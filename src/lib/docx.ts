@@ -5,6 +5,7 @@ import {
 } from "docx";
 import type { Assessment, Photo, ReportStyle } from "./types";
 import { buildReport, type Block, type ReportSection } from "./report";
+import { logoOf } from "./backupCheck";
 
 interface Theme {
   head: string; body: string; label: string; ink: string; meta: string; accent: string;
@@ -18,12 +19,25 @@ const CLASS_FILL: Record<string, string> = { Critical: "F3DEDE", High: "F8E1D8",
 
 const PAGE_W = 12240 - 2 * 1080; // letter width minus 0.75in margins, in twips
 
-function logoPara(a: Assessment, t: Theme, border: { style: (typeof BorderStyle)[keyof typeof BorderStyle]; size: number; color: string }): Paragraph {
-  const d = a.answers["report.logo"];
-  if (typeof d === "string" && d.startsWith("data:image/png;base64,")) {
-    const bin = atob(d.split(",")[1]);
+const PNG_SIG = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a];
+/** Decodes a PNG data URL; returns nothing unless the bytes start with a PNG signature and an IHDR header. */
+function pngBytes(d: string): Uint8Array | undefined {
+  try {
+    const bin = atob(d.split(",")[1] ?? "");
+    if (bin.length < 24) return undefined;
     const bytes = new Uint8Array(bin.length);
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    if (!PNG_SIG.every((b, i) => bytes[i] === b) || String.fromCharCode(...bytes.slice(12, 16)) !== "IHDR") return undefined;
+    const view = new DataView(bytes.buffer);
+    if (!view.getUint32(16) || !view.getUint32(20)) return undefined;
+    return bytes;
+  } catch { return undefined; }
+}
+
+function logoPara(a: Assessment, t: Theme, border: { style: (typeof BorderStyle)[keyof typeof BorderStyle]; size: number; color: string }): Paragraph {
+  const d = logoOf(a);
+  const bytes = d ? pngBytes(d) : undefined;
+  if (bytes) {
     // Fit inside 200 x 80 px, keeping proportions (PNG header holds width/height).
     const view = new DataView(bytes.buffer);
     const w = view.getUint32(16), h = view.getUint32(20);
