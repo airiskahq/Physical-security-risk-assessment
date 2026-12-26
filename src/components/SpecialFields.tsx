@@ -11,6 +11,7 @@ import { BUILT_IN_FRAMEWORKS, type TierFramework } from "@/lib/frameworks";
 import { getSettings } from "@/lib/db";
 import { Chips, SimpleInput } from "./Fields";
 import { HelpDrawer } from "./Help";
+import { logoOf } from "@/lib/backupCheck";
 
 type Update = (fn: (a: Assessment) => Assessment) => void;
 const setAns = (update: Update, id: string, v: unknown) =>
@@ -139,7 +140,7 @@ export function CountryField({ id, value, onChange }: { id: string; value: unkno
 
 // ---------------- Logo ----------------
 export function LogoField({ a, update, notify }: { a: Assessment; update: Update; notify: (m: string) => void }) {
-  const logo = a.answers["report.logo"] as string | undefined;
+  const logo = logoOf(a);
   const ref = useRef<HTMLInputElement>(null);
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap" }}>

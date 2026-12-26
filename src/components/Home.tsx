@@ -4,6 +4,7 @@ import type { Assessment } from "@/lib/types";
 import { companyName, facilityName } from "@/lib/types";
 import { SECTIONS, questionVisible, sectionNA } from "@/lib/schema";
 import { isAnswered } from "./Workspace";
+import { logoOf } from "@/lib/backupCheck";
 
 function pct(a: Assessment) {
   const ids = SECTIONS.filter((s) => !sectionNA(s, a.answers)).flatMap((s) => s.questions
@@ -49,7 +50,7 @@ export function Home({ list, onNew, onOpen, onDelete, onImport }: {
             return (
               <div key={a.id} className="card">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                {a.answers["report.logo"] ? <img className="card-logo" src={a.answers["report.logo"] as string} alt="" /> : null}
+                {logoOf(a) ? <img className="card-logo" src={logoOf(a)} alt="" /> : null}
                 <div className="label">Updated {new Date(a.updatedAt).toLocaleString()}</div>
                 <h3>{companyName(a)}</h3>
                 <div className="muted small">{facilityName(a)}{a.answers["facility.city"] ? ` · ${a.answers["facility.city"]}` : ""}</div>

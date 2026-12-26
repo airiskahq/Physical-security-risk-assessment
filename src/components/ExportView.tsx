@@ -5,6 +5,7 @@ import type { Assessment, Photo, ReportStyle } from "@/lib/types";
 import { companyName } from "@/lib/types";
 import { exportWord } from "@/lib/docx";
 import { exportBackup } from "@/lib/db";
+import { logoOf } from "@/lib/backupCheck";
 
 export function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob);
@@ -27,7 +28,7 @@ export function ExportView({ a, photos, update, go, notify }: {
   const name = fileSafe(companyName(a).replace(/[[\]]/g, ""));
   const date = new Date().toISOString().slice(0, 10);
   const missingCaptions = photos.filter((p) => !p.caption.trim()).length;
-  const logo = a.answers["report.logo"] as string | undefined;
+  const logo = logoOf(a);
 
   const word = async () => {
     setBusy("word");

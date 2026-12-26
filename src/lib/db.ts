@@ -1,6 +1,9 @@
 "use client";
 import { openDB, type IDBPDatabase } from "idb";
 import type { Assessment, Photo } from "./types";
+import { uid } from "./types";
+import { resizeImage } from "./photo";
+import { BackupError, MAX_BACKUP_BYTES, checkAssessmentShape, checkPhotos, normalizeAssessment } from "./backupCheck";
 import { migrate, OLD_ENTERPRISE_ID } from "./migrate";
 import type { UnitSystem } from "./units";
 import type { TierFramework } from "./frameworks";
@@ -89,17 +92,46 @@ export async function exportBackup(a: Assessment): Promise<Blob> {
 }
 
 export async function importBackup(file: File): Promise<Assessment> {
-  const parsed = JSON.parse(await file.text()) as BackupFile;
-  if (parsed?.format !== "psra-backup" || !parsed.assessment?.id) throw new Error("This is not an assessment backup file.");
-  const existing = await getAssessment(parsed.assessment.id);
-  if (existing && existing.updatedAt > parsed.assessment.updatedAt) {
-    throw new Error("This device already has a newer copy of this assessment.");
+  // 1. Size first, before the file is read into memory.
+  if (file.size > MAX_BACKUP_BYTES) throw new BackupError("This backup file is over 400 MB, too large to import.");
+  let parsed: Partial<BackupFile>;
+  try { parsed = JSON.parse(await file.text()); }
+  catch { throw new BackupError("This is not an assessment backup file."); }
+  if (parsed?.format !== "psra-backup") throw new BackupError("This is not an assessment backup file.");
+
+  // 2. Shape and content checks. Nothing is written until everything below has passed.
+  checkAssessmentShape(parsed.assessment);
+  const incoming = checkPhotos(parsed.photos);
+  const assessment = normalizeAssessment(migrate(parsed.assessment));
+  const existing = await getAssessment(assessment.id);
+  if (existing && existing.updatedAt > assessment.updatedAt) {
+    throw new BackupError("This device already has a newer copy of this assessment.");
   }
-  if (existing) await deleteAssessment(existing.id);
-  parsed.assessment = migrate(parsed.assessment);
-  await saveAssessment(parsed.assessment);
-  for (const { data, type, ...rest } of parsed.photos) await savePhoto({ ...rest, blob: fromB64(data, type) });
-  return parsed.assessment;
+
+  // 3. Re-encode every photo the same way camera photos are, and bind it to this assessment.
+  //    A photo id already used by another assessment on this device gets a new id.
+  const d = await db();
+  const seen = new Set<string>();
+  const photos: Photo[] = [];
+  for (const [i, p] of incoming.entries()) {
+    let img: Awaited<ReturnType<typeof resizeImage>>;
+    try { img = await resizeImage(fromB64(p.data, p.type)); }
+    catch { throw new BackupError(`Photo ${i + 1} in the backup file is not a readable image.`); }
+    const other = (await d.get("photos", p.id)) as Photo | undefined;
+    const id = seen.has(p.id) || (other && other.assessmentId !== assessment.id) ? uid() : p.id;
+    seen.add(id);
+    photos.push({ id, assessmentId: assessment.id, ref: p.ref, caption: p.caption, createdAt: p.createdAt, blob: img.blob, width: img.width, height: img.height });
+  }
+
+  // 4. Replace the old copy and write the new one in one transaction: if anything fails, the old copy stays.
+  const tx = d.transaction(["assessments", "photos"], "readwrite");
+  const store = tx.objectStore("photos");
+  const writes: Promise<unknown>[] = [];
+  for (const key of await store.index("byAssessment").getAllKeys(assessment.id)) writes.push(store.delete(key));
+  writes.push(tx.objectStore("assessments").put(assessment));
+  for (const p of photos) writes.push(store.put(p));
+  await Promise.all([...writes, tx.done]);
+  return assessment;
 }
 
 // ---- Settings (this device) ----
