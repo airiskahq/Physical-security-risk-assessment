@@ -8,6 +8,7 @@ import { unitLabel, type UnitSystem } from "@/lib/units";
 import { DAYS } from "@/lib/lists";
 import { CONTACT_ROLES } from "./SpecialFields";
 import { fmtText } from "./Help";
+import { cssString } from "@/lib/cssString";
 
 const UnitsCtx = createContext<UnitSystem>("imperial");
 function useLbl() {
@@ -140,7 +141,7 @@ export function Worksheet({ a, back }: { a?: Assessment; back: () => void }) {
     <UnitsCtx.Provider value={a ? unitsOf(a) : "imperial"}>
     <div className="doc ws">
       <style>{`@media print { html, body { background: #fff !important } } @page { size: letter; margin: .5in .55in .6in; background: #fff;
-        @bottom-left { content: "${company.replace(/"/g, "'")} – Internal Use Only – Not for Distribution · Prepared by Airiska"; font: 8pt system-ui, sans-serif; color: #4B5563; }
+        @bottom-left { content: ${cssString(`${company} – Internal Use Only – Not for Distribution · Prepared by Airiska`)}; font: 8pt system-ui, sans-serif; color: #4B5563; }
         @bottom-right { content: "Sheet " counter(page) " of " counter(pages); font: 8pt system-ui, sans-serif; color: #4B5563; } }`}</style>
       <div className="doc-toolbar no-print">
         <button type="button" className="btn btn-secondary" onClick={back}>← Back</button>

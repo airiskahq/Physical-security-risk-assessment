@@ -3,10 +3,8 @@ import { useEffect, useMemo } from "react";
 import type { Assessment, Photo, ReportStyle } from "@/lib/types";
 import { buildReport, type Block, type ReportSection } from "@/lib/report";
 import { BrandMark } from "./Brand";
+import { cssString } from "@/lib/cssString";
 
-function cssString(s: string) {
-  return `"${s.replace(/\\/g, "\\\\").replace(/"/g, '\\"')}"`;
-}
 
 function useUrls(photos: Photo[]) {
   const urls = useMemo(() => new Map(photos.map((p) => [p.id, URL.createObjectURL(p.blob)])), [photos]);
