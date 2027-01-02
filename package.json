@@ -12,11 +12,11 @@
     "prebuild": "npm run help"
   },
   "dependencies": {
-    "docx": "^9.16.0",
+    "docx": "^9.22.0",
     "idb": "^8.0.4",
-    "next": "16.4.6",
-    "react": "19.3.0",
-    "react-dom": "19.3.0"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
     "@types/node": "^20",
@@ -24,7 +24,7 @@
     "@types/react-dom": "^19",
     "dompurify": "^3.5.2",
     "eslint": "^9",
-    "eslint-config-next": "16.4.6",
+    "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",
     "marked": "^15.0.12",
     "typescript": "^5"
